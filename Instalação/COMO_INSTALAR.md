@@ -72,7 +72,7 @@ Escolha uma das opções abaixo para instalar o script no Tampermonkey:
 #### ⚡ Opção A: Instalação Automática via URL (Recomendado)
 1. Copie a URL direta do script protegido:
    ```text
-   https://raw.githubusercontent.com/jvitoragr/CAF_pre_cadastro/refs/heads/main/Instala%C3%A7%C3%A3o/Script%20Tampermonkey/CAF_Assistente_Protegido.js
+   https://raw.githubusercontent.com/jvitoragr/CAF_pre_cadastro/refs/heads/main/Instala%C3%A7%C3%A3o/Script%20Tampermonkey/CAF_Assistente_Protegido.user.js
    ```
 2. No seu navegador, clique no ícone do **Tampermonkey** e abra o **Painel de Controle** (*Dashboard*).
 3. Clique na aba **Utilitários** (*Utilities*).
@@ -80,7 +80,7 @@ Escolha uma das opções abaixo para instalar o script no Tampermonkey:
 5. Na tela de confirmação, clique em **Instalar** (ou *Confirmar Instalação*).
 
 #### 🛠️ Opção B: Instalação Manual (Copiar e Colar)
-1. Abra o arquivo [`CAF_Assistente_Protegido.js`](Script%20Tampermonkey/CAF_Assistente_Protegido.js) no repositório.
+1. Abra o arquivo [`CAF_Assistente_Protegido.user.js`](Script%20Tampermonkey/CAF_Assistente_Protegido.user.js) no repositório.
 2. Clique no botão **Raw** (ou selecione e copie todo o código).
 3. Abra o ícone do **Tampermonkey** no navegador e clique em **Criar novo script...** (ícone de **+**).
 4. Apague qualquer código existente no editor, cole o código copiado e pressione `Ctrl + S` para salvar.
