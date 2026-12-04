@@ -2,8 +2,8 @@
 // @name         CAF - Assistente Inteligente V14
 // @namespace    http://tampermonkey.net/
 // @version      14.0
-// @updateURL    https://raw.githubusercontent.com/jvitoragr/CAF_pre_cadastro/main/CAF_Assistente_V14_Pronto.js
-// @downloadURL  https://raw.githubusercontent.com/jvitoragr/CAF_pre_cadastro/main/CAF_Assistente_V14_Pronto.js
+// @updateURL    https://raw.githubusercontent.com/jvitoragr/CAF_pre_cadastro/refs/heads/main/Instala%C3%A7%C3%A3o/Script%20Tampermonkey/CAF_Assistente_Protegido.js
+// @downloadURL  https://raw.githubusercontent.com/jvitoragr/CAF_pre_cadastro/refs/heads/main/Instala%C3%A7%C3%A3o/Script%20Tampermonkey/CAF_Assistente_Protegido.js
 // @grant        GM_download
 // @connect      dfe-portal.svrs.rs.gov.br
 // @description  Assistente automatizado com interface flutuante para preenchimento dos formulários do CAF (Cadastro Nacional da Agricultura Familiar) baseados no arquivo JSON de pré-cadastro.
