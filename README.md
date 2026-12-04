@@ -1,8 +1,8 @@
-# 🌱 Sistema de Pré-Cadastro e Assistente Inteligente do CAF
+# 🌱 Sistema de Pré-Cadastro e Assistente Inteligente do CAF (v7.0)
 
 Solução completa para coleta, validação prévia e automação no preenchimento do **Cadastro Nacional da Agricultura Familiar (CAF)**, composta por:
 1. **Portal Web de Pré-Cadastro:** Formulário para agricultores e técnicos coletarem, conferirem e estruturarem as informações da Unidade Familiar de Produção Agrária (UFPA).
-2. **CAF Assistente (Extensão de Navegador & Userscript):** Painel inteligente para cadastradores oficiais automatizarem a inserção dos dados diretamente no sistema oficial do Governo Federal.
+2. **CAF Assistente (Extensão de Navegador & Userscript v7.0):** Painel inteligente para cadastradores oficiais automatizarem a inserção dos dados diretamente no sistema oficial do Governo Federal, agora com **Download em Lote, Armazenamento em Base64 e Extração Automática de DANFEs/NF-e**.
 
 ---
 
@@ -15,7 +15,7 @@ Solução completa para coleta, validação prévia e automação no preenchimen
 
 * 🦊 **Mozilla Firefox:** [Download CAF_Assistente_Firefox.zip](https://raw.githubusercontent.com/jvitoragr/CAF_pre_cadastro/main/Instala%C3%A7%C3%A3o/Extens%C3%A3o%20para%20Navegadores/CAF_Assistente_Firefox.zip)
 * 🌐 **Google Chrome / Edge / Brave / Opera:** [Download CAF_Assistente_Chrome_Edge.zip](https://raw.githubusercontent.com/jvitoragr/CAF_pre_cadastro/main/Instala%C3%A7%C3%A3o/Extens%C3%A3o%20para%20Navegadores/CAF_Assistente_Chrome_Edge.zip)
-* 🐒 **Tampermonkey (Userscript):** [Copie este link para CAF_Assistente_Protegido.js](https://raw.githubusercontent.com/jvitoragr/CAF_pre_cadastro/refs/heads/main/Instala%C3%A7%C3%A3o/Script%20Tampermonkey/CAF_Assistente_Protegido.js).
+* 🐒 **Tampermonkey (Userscript):** [Clique ou copie este link para CAF_Assistente_Protegido.user.js](https://raw.githubusercontent.com/jvitoragr/CAF_pre_cadastro/refs/heads/main/Instala%C3%A7%C3%A3o/Script%20Tampermonkey/CAF_Assistente_Protegido.user.js).
 
 ---
 
@@ -30,19 +30,10 @@ O **Pré-Cadastro CAF** é uma aplicação de apoio e facilitação de atendimen
 
 ## 🔄 Como Funciona o Fluxo
 
-```mermaid
-flowchart LR
-    A[Agricultor / Técnico] -->|Preenche dados & anexa documentos| B(Portal de Pré-Cadastro)
-    B -->|Gera arquivo local| C[Pré Cadastro CAF - Nome.json]
-    C -->|Entrega / Transmissão| D[Cadastrador Oficial]
-    D -->|Carrega no CAF Assistente| E(Portal Oficial do CAF)
-    E -->|Validação & Emissão| F[CAF Homologado Oficial]
-```
-
-1. **Preenchimento dos Dados:** O usuário insere as informações familiares, endereço da UFPA, dados da propriedade, coordenadas, mão de obra e notas fiscais de comercialização.
+1. **Preenchimento no Portal de Pré-Cadastro:** O próprio agricultor requerente, um técnico/secretário do órgão em atendimento conjunto ou uma consultoria de projetos acessa o portal web e preenche os dados familiares, endereço da UFPA, áreas, coordenadas, mão de obra, extratos CNIS e notas fiscais.
 2. **Conferência e Declaração:** O usuário revisa as informações e confirma as declarações obrigatórias de veracidade (Art. 299 do Código Penal) e ciência sobre o tratamento e armazenamento dos dados.
 3. **Geração do Arquivo Local (`.json`):** Ao clicar em **"Salvar como"**, o sistema gera um arquivo seguro no padrão `Pré Cadastro CAF - [Nome do Declarante].json` e realiza o download diretamente para o dispositivo.
-4. **Atendimento Oficial:** O arquivo gerado é apresentado ao cadastrador oficial do CAF (ex: técnicos do Incaper, sindicatos ou entidades credenciadas) para conferência, validação e inserção no portal oficial.
+4. **Atendimento Oficial no Portal do CAF:** O arquivo `.json` é entregue ao cadastrador oficial (ex.: técnicos do Incaper, sindicatos ou entidades credenciadas), que o carrega no **CAF Assistente** dentro do portal oficial para preencher as abas e anexar os documentos automaticamente.
 
 ---
 
@@ -73,11 +64,16 @@ flowchart LR
 
 Com o assistente instalado e os dados carregados (via arquivo JSON ou via janela de coleta integrada), utilize os comandos rápidos do painel flutuante em cada etapa do portal oficial [caf.mda.gov.br](https://caf.mda.gov.br/):
 
-* 👥 **Aba 1 (Grupo Familiar):** Preenchimento automático de CPF, consulta à Receita Federal, estado civil, escolaridade, gênero, raça, dados de nascimento e verificação reativa dos membros cadastrados.
-* 📍 **Aba 2 (Endereço da UFPA):** Preenchimento instantâneo de CEP, UF, Município, Logradouro, Bairro e número.
-* 🏞️ **Aba 3 (Áreas e Imóveis Rurais):** Preenche condição de posse, tipo de área, tamanho decimal exato, anexa PDF comprobatório e conta com **Mapa de Satélite Híbrido ampliado (650px)** para localização precisa.
+* 👥 **Aba 1 (Grupo Familiar e Endereço da UFPA):** Preenchimento automático de CPF, consulta à Receita Federal, estado civil, escolaridade, gênero, raça, dados de nascimento, **endereço completo da UFPA (CEP, UF, Município, Logradouro, Bairro e número)** e **cópia rápida dos dados de membros já cadastrados no CAF** diretamente para o assistente.
+* 📋 **Aba 2 (Tipo / Enquadramento da CAF):** Seleção e preenchimento automático do tipo de inscrição (Agricultor Familiar, Assentado, etc.).
+* 🏞️ **Aba 3 (Áreas e Imóveis Rurais):** Preenche condição de posse, tipo de área, tamanho decimal exato, anexa PDF comprobatório, realiza a **captura automática de Latitude e Longitude** e conta com **Mapa de Satélite Híbrido ampliado (650px)** para localização precisa.
 * 🚜 **Aba 4 (Mão de Obra):** Insere trabalhadores permanentes e temporários (homem/dia).
-* 🌾 **Aba 5 (Renda e Produção / Comprovantes em Lote):** Inserção em lote da grade de produtos, enquadramentos de renda e ferramenta de **upload automatizado de comprovantes em lote (PDFs e Imagens JPG/PNG)** com detecção inteligente de duplicidade.
+* 🌾 **Aba 5 (Renda, Produção, IA e CNIS — Destaque Principal):**
+  * **Extração de Notas Escaneadas / Fotos com IA:** suporte a **Google Gemini, OpenRouter, Groq LPU e OpenAI** (além do **Modo Semi-Automático**), com pré-visualização imediata dos documentos, processamento individual por nota/página, reprocessamento com outro modelo na tela de auditoria e otimização automática de PDFs acima de 5 MB.
+  * **Extração de Notas Digitais (DANFE PDF / XML / Chaves):** leitura em lote com síntese automática dos produtos e valores.
+  * **Extração de Renda do CNIS (Renda Fora do Estabelecimento):** leitura inteligente de extratos CNIS (Valores Consolidados e Relações Previdenciárias) com janela automática dos últimos 12 meses e conferência visual lado a lado.
+  * **Auditoria Visual e Matemática:** conferência da imagem/PDF original ao lado dos itens extraídos, com alertas de divergência de valores e notas fora do período de 12 meses.
+  * **Anexo em Lote no Portal CAF:** inserção automática da grade de produtos e upload automatizado de comprovantes em lote (PDFs e imagens JPG/PNG) com detecção inteligente de duplicidade.
 
 ---
 
@@ -89,8 +85,8 @@ Com o assistente instalado e os dados carregados (via arquivo JSON ou via janela
 > 
 > 1. **Anexo em Lote Direto:** Na própria Aba 5 do formulário oficial, o módulo de lote fica imediatamente disponível para arrastar ou selecionar múltiplos arquivos (PDFs, JPGs ou PNGs) e enviá-los ao CAF com 1 clique!
 > 2. **Processamento Rápido de DANFEs:** No painel flutuante do assistente dentro do portal do CAF, clique no botão **"Editar" / "Coleta de Dados" (✏️)**.
-> 3. Vá direto na **Aba 5 (Renda e Produção)** e faça o upload em lote de todos os arquivos PDF de DANFEs ou cole as chaves de acesso / links das notas.
-> 4. O sistema processa tudo na hora: extrai os produtos, calcula os totais e gera a síntese anual da produção com os devidos enquadramentos do CAF.
+> 3. Vá direto na **Aba 5 (Renda e Produção)** e faça o upload em lote de arquivos PDF ou cole as chaves de acesso / links das notas.
+> 4. Clique em **"Baixar, Extrair e Anexar em Lote"** (ou processe notas escaneadas com IA / extratos CNIS): o sistema extrai todos os produtos, valores e anexos na hora!
 > 5. Clique em **"Salvar Edição"** no rodapé: todos os dados consolidados e os arquivos são **injetados instantaneamente de volta no CAF Assistente**.
 > 6. Retorne à tela do CAF e utilize as automações do assistente para preencher a grade de renda e anexar os documentos em poucos segundos!
 
