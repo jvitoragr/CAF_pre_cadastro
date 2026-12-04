@@ -1,0 +1,7 @@
+{
+  "versao": 14,
+  "tag": "V14",
+  "url": "https://github.com/jvitoragr/CAF_pre_cadastro",
+  "downloadUrl": "https://raw.githubusercontent.com/jvitoragr/CAF_pre_cadastro/main/CAF_Assistente_V14_Pronto.js",
+  "notas": "IndexedDB para PDFs > 5MB, pré-visualização imediata, processamento individual e reprocessamento com IA."
+}
